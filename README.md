@@ -1,5 +1,7 @@
 # Requiem Portfolio — iOS
 
+![App Screenshot](docs/portfolio.png)
+
 Requiem ekosisteminin iOS yüzü: varlıklarını (hisse, kripto, fon, emtia) tek ekrandan takip eden SwiftUI portföy uygulaması.
 
 ## Özellikler
