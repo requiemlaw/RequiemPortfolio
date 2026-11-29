@@ -1,0 +1,20 @@
+name: RequiemPortfolio
+options:
+  bundleIdPrefix: com.requiemlaw
+targets:
+  RequiemPortfolio:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - RequiemPortfolio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.requiemlaw.portfolio
+        PRODUCT_NAME: RequiemPortfolio
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
