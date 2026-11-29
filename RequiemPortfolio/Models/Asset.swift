@@ -32,9 +32,10 @@ struct Asset: Identifiable, Hashable {
     let symbol: String
     let name: String
     let type: AssetType
-    let price: Double
-    let change24h: Double
-    let history: [Double]
+    var price: Double
+    var change24h: Double
+    var history: [Double]
+    var isLive: Bool = false
 
     var formattedPrice: String {
         let formatter = NumberFormatter()

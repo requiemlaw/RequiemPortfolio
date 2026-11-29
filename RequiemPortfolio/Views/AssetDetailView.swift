@@ -26,9 +26,19 @@ struct AssetDetailView: View {
                 .foregroundStyle(.blue)
             Text(asset.name)
                 .font(.headline)
-            Text(asset.type.displayName)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Text(asset.type.displayName)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if asset.isLive {
+                    Text("LIVE")
+                        .font(.caption2.bold())
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(Color.green, in: Capsule())
+                }
+            }
             Text(asset.formattedPrice)
                 .font(.system(size: 36, weight: .bold))
             Text(asset.changeText)

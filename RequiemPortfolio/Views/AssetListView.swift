@@ -30,6 +30,7 @@ struct AssetListView: View {
             }
             .navigationTitle("Varlıklar")
             .searchable(text: $viewModel.searchText, prompt: "Sembol veya isim ara")
+            .refreshable { await viewModel.refresh() }
             .navigationDestination(for: Asset.self) { asset in
                 AssetDetailView(asset: asset)
             }
@@ -52,8 +53,18 @@ private struct AssetRow: View {
                 .frame(width: 32)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(asset.symbol)
-                    .font(.headline)
+                HStack(spacing: 6) {
+                    Text(asset.symbol)
+                        .font(.headline)
+                    if asset.isLive {
+                        Text("LIVE")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(Color.green, in: Capsule())
+                    }
+                }
                 Text(asset.name)
                     .font(.caption)
                     .foregroundStyle(.secondary)
